@@ -1,3 +1,8 @@
+export const metadata = {
+  title: "Hubungi Kami",
+  description: "Hubungi Kami.",
+};
+
 export default function Kontak() {
   return (
     <main className="bg-white p-8 rounded-2xl border border-slate-200 shadow-sm text-slate-900">

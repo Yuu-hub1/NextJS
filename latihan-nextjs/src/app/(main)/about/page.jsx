@@ -1,3 +1,7 @@
+export const metadata = {
+    title: "Tentang Kami",
+    description: "Mengenal cerita di balik biji kopi pilihan terbaik kami.",
+  };
 export default function AboutPage() {
   return (
     <main className="min-h-screen p-8 bg-gray-50 text-gray-900">

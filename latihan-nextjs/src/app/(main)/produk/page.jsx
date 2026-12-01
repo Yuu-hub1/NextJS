@@ -1,7 +1,15 @@
+"use client";
+
 import Link from "next/link";
 import { daftarProduk } from "@/lib/dataProduk";
+import { useState } from "react";
 
 export default function HalamanProduk() {
+  const [produk, setProduk] = useState(0);
+
+  const Tambah = () => {
+    setProduk(produk + 1);
+  }
   return (
     <main className="min-h-screen p-8 bg-slate-50 text-slate-900">
       <div className="max-w-4xl mx-auto">
@@ -27,6 +35,10 @@ export default function HalamanProduk() {
               </Link>
             </div>
           ))}
+        </div>
+        <div className="flex justify-center my-5 gap-5 items-center">
+          <button onClick={Tambah} className="bg-sky-700 border border-black py-1 px-2 rounded text-white">Tambah</button>
+          <span>{produk}</span>
         </div>
       </div>
     </main>

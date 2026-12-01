@@ -1,6 +1,22 @@
 import Link from "next/link";
 import { daftarProduk } from "@/lib/dataProduk";
 
+export async function generateMetadata({ params }) {
+  const { id } = await params;
+  const produk = daftarProduk.find((item) => item.id === id);
+
+  if (!produk) {
+    return {
+      title: "Produk Tidak Ditemukan",
+    };
+  }
+
+  return {
+    title: produk.nama,
+    description: produk.deskripsi,
+  };
+}
+
 export default async function DetailProdukPage({ params }) {
   // 1. Tangkap parameter [id] dari URL
   const { id } = await params;
